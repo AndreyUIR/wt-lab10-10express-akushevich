@@ -14,3 +14,8 @@ Content-Type: application/json
   "name": "Ноутбук",
   "price": 2500
 }
+### Проверка подключения к БД
+GET {{baseUrl}}/api/db-test
+
+### Неизвестный маршрут (ожидаем 404)
+GET {{baseUrl}}/test
