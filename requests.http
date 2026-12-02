@@ -1,4 +1,4 @@
-@baseUrl = http://localhost:3000
+@baseUrl = https://wt-lab10-10express-akushevich.onrender.com/
 
 ### Express работает
 GET {{baseUrl}}/
