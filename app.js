@@ -101,7 +101,7 @@ function validateAccount(input) {
 app.use(express.json());
 
 app.get("/", (req, res) => {
-  res.send("Express работает!");
+  res.send("Express работает! Версия 2.0");
 });
 
 app.get("/api/info", (req, res) => {
@@ -135,7 +135,7 @@ app.get("/api/db-test", async (req, res) => {
   }
 });
 
-// ----- Задание 10: список счетов -----
+// ----- Список счетов -----
 app.get("/api/accounts", async (req, res) => {
   try {
     const result = await pool.query(
@@ -153,7 +153,7 @@ app.get("/api/accounts", async (req, res) => {
   }
 });
 
-// ----- Задание 15: поиск по владельцу или номеру счёта -----
+// ----- Поиск (СТОИТ ВЫШЕ /:id) -----
 app.get("/api/accounts/search", async (req, res) => {
   try {
     const name = String(req.query.name ?? "").trim();
@@ -179,7 +179,7 @@ app.get("/api/accounts/search", async (req, res) => {
   }
 });
 
-// ----- Задание 11: счёт по идентификатору -----
+// ----- Счёт по идентификатору -----
 app.get("/api/accounts/:id", async (req, res) => {
   const id = parseId(req.params.id);
 
@@ -212,7 +212,7 @@ app.get("/api/accounts/:id", async (req, res) => {
   }
 });
 
-// ----- Задание 12: создание счёта -----
+// ----- Создание счёта -----
 app.post("/api/accounts", async (req, res) => {
   const { errors, data } = validateAccount(req.body);
 
@@ -252,7 +252,7 @@ app.post("/api/accounts", async (req, res) => {
   }
 });
 
-// ----- Задание 13: изменение счёта -----
+// ----- Изменение счёта -----
 app.put("/api/accounts/:id", async (req, res) => {
   const id = parseId(req.params.id);
 
@@ -306,7 +306,7 @@ app.put("/api/accounts/:id", async (req, res) => {
   }
 });
 
-// ----- Задание 14: удаление счёта -----
+// ----- Удаление счёта -----
 app.delete("/api/accounts/:id", async (req, res) => {
   const id = parseId(req.params.id);
 
@@ -341,6 +341,7 @@ app.delete("/api/accounts/:id", async (req, res) => {
     });
   }
 });
+
 // Неизвестный маршрут
 app.use((req, res) => {
   res.status(404).json({
