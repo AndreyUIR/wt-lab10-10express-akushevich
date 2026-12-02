@@ -153,7 +153,31 @@ app.get("/api/accounts", async (req, res) => {
   }
 });
 
-// ----- Блок 5: МАРШРУТ ПОИСКА ДОЛЖЕН СТОЯТЬ ЗДЕСЬ, ВЫШЕ /:id -----
+// ----- Задание 15: поиск по владельцу или номеру счёта -----
+app.get("/api/accounts/search", async (req, res) => {
+  try {
+    const name = String(req.query.name ?? "").trim();
+
+    // Спецсимволы LIKE (%, _, \) из запроса пользователя экранируем
+    const pattern = `%${name.replace(/[\\%_]/g, "\\$&")}%`;
+
+    const result = await pool.query(
+      `SELECT ${ACCOUNT_COLUMNS}
+       FROM "BankAccounts"
+       WHERE "OwnerName" ILIKE $1
+          OR "AccountNumber" ILIKE $1
+       ORDER BY "Id"`,
+      [pattern]
+    );
+
+    res.json(result.rows);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      error: "Ошибка поиска"
+    });
+  }
+});
 
 // ----- Задание 11: счёт по идентификатору -----
 app.get("/api/accounts/:id", async (req, res) => {

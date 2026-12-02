@@ -54,3 +54,40 @@ Content-Type: application/json
 
 ### Удалить счёт 1
 DELETE {{baseUrl}}/api/accounts/1
+### Поиск по владельцу
+GET {{baseUrl}}/api/accounts/search?name=петр
+
+### Поиск по номеру
+GET {{baseUrl}}/api/accounts/search?name=BY01
+
+### Пустой результат
+GET {{baseUrl}}/api/accounts/search?name=нет-такого
+### Нет обязательных полей (ожидаем 400)
+POST {{baseUrl}}/api/accounts
+Content-Type: application/json
+
+{
+  "balance": 100
+}
+
+### Отрицательный баланс и короткий номер (ожидаем 400)
+POST {{baseUrl}}/api/accounts
+Content-Type: application/json
+
+{
+  "ownerName": "Тест",
+  "accountNumber": "1",
+  "balance": -5
+}
+
+### Сломанный JSON (ожидаем 400)
+POST {{baseUrl}}/api/accounts
+Content-Type: application/json
+
+{ "ownerName": "Тест",
+
+### Тело без заголовка Content-Type (ожидаем 400)
+POST {{baseUrl}}/api/accounts
+
+### Некорректный id (ожидаем 400)
+GET {{baseUrl}}/api/accounts/abc
