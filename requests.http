@@ -19,3 +19,38 @@ GET {{baseUrl}}/api/db-test
 
 ### Неизвестный маршрут (ожидаем 404)
 GET {{baseUrl}}/test
+### Список счетов
+GET {{baseUrl}}/api/accounts
+
+### Счёт по id
+GET {{baseUrl}}/api/accounts/1
+
+### Несуществующий счёт (ожидаем 404)
+GET {{baseUrl}}/api/accounts/9999
+
+### Создать счёт (ожидаем 201)
+POST {{baseUrl}}/api/accounts
+Content-Type: application/json
+
+{
+  "ownerName": "Новиков Сергей Олегович",
+  "accountNumber": "BY06SAV0006",
+  "balance": 1500.50,
+  "isActive": true,
+  "description": "Зарплатный счёт"
+}
+
+### Изменить счёт 1
+PUT {{baseUrl}}/api/accounts/1
+Content-Type: application/json
+
+{
+  "ownerName": "Акушевич Андрей Сергеевич",
+  "accountNumber": "BY01SAV0001",
+  "balance": 2500,
+  "isActive": true,
+  "description": "Обновлённое описание"
+}
+
+### Удалить счёт 1
+DELETE {{baseUrl}}/api/accounts/1
