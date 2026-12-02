@@ -1,0 +1,16 @@
+@baseUrl = http://localhost:3000
+
+### Express работает
+GET {{baseUrl}}/
+
+### Информация о приложении
+GET {{baseUrl}}/api/info
+
+### Тестовый POST
+POST {{baseUrl}}/api/test
+Content-Type: application/json
+
+{
+  "name": "Ноутбук",
+  "price": 2500
+}
